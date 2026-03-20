@@ -20,9 +20,3 @@ class Vote:
             track_id=track_id,
             voted_at=datetime.now(UTC),
         )
-
-    def revoke(self):
-        if self.is_revoked:
-            raise ValueError("vote has been rovoked already")
-        else:
-            self.is_revoked = True
