@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from src.domain.value_objects.sessionid import SessionId
+from domain.value_objects.sessionid import SessionId
 from uuid import UUID, uuid4
 from datetime import datetime, UTC
 

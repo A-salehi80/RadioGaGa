@@ -14,3 +14,6 @@ class SessionId:
 
     def short(self) -> str:
         return self.value[:12]
+
+    def __str__(self) -> str:
+        return self.value

@@ -1,12 +1,16 @@
 from abc import ABC, abstractmethod
 from uuid import UUID
-from src.domain.entities.vote import Vote
-from src.domain.value_objects.sessionid import SessionId
+from domain.entities.vote import Vote
+from domain.value_objects.sessionid import SessionId
 
 
 class VoteRepository(ABC):
     @abstractmethod
     async def save(self, vote: Vote) -> None:
+        pass
+
+    @abstractmethod
+    async def delete(self, vote: Vote) -> None:
         pass
 
     @abstractmethod

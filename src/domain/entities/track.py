@@ -1,6 +1,6 @@
 from dataclasses import dataclass
-from src.domain.enums.track_status import TrackStatusEnums
-from src.domain.value_objects.sessionid import SessionId
+from domain.enums.track_status import TrackStatusEnums
+from domain.value_objects.sessionid import SessionId
 from datetime import datetime, UTC
 from uuid import UUID, uuid4
 
@@ -16,8 +16,9 @@ class Track:
     uploaded_by: SessionId
     uploaded_at: datetime
     status: TrackStatusEnums
-    file: str
+    file_url: str
     vote_count: int = 0
+    cover_url: str | None = None
 
     @classmethod
     def create(
@@ -28,7 +29,8 @@ class Track:
         album: str,
         size: int,
         uploaded_by: SessionId,
-        file: str,
+        file_url: str,
+        cover_url: str,
     ):
         return cls(
             id=uuid4(),
@@ -39,8 +41,9 @@ class Track:
             size=size,
             uploaded_by=uploaded_by,
             uploaded_at=datetime.now(UTC),
-            file=file,
+            file_url=file_url,
             status=TrackStatusEnums.PENDING,
+            cover_url=cover_url,
         )
 
     def accept(self):
@@ -71,3 +74,9 @@ class Track:
 
     def mark_played(self):
         self.status = TrackStatusEnums.PLAYED
+
+    def is_votable(self):
+        if self.status == TrackStatusEnums.LIVE:
+            return True
+        else:
+            return False
