@@ -1,0 +1,41 @@
+# Byte-code files
+*.pyc
+__pycache__/
+
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Environment variables
+.env
+*.env
+.env.development
+.env.testing
+.env.production
+
+# Database files
+*.sqlite3
+db.sqlite3
+
+# Static and media files (collected or uploaded)
+/static/  # If you use collectstatic to gather static files in a root 'static' directory
+/media/   # For user-uploaded media files
+
+# Log files
+*.log
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Django specific
+local_settings.py  # For local settings not intended for production
+migrations/        # Consider ignoring if migrations are handled differently in deployment
+                   # (e.g., if you only apply migrations on a server)
+
+# System files
+Thumbs.db
