@@ -21,7 +21,7 @@ class StoragePort(ABC):
         data: bytes,
         filename: str,
         mime_type: str,
-    ) -> str: ...      # returns cover image URL
+    ) -> str: ...
 
     @abstractmethod
     async def get_stream_url(

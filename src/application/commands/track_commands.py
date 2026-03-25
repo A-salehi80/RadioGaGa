@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 
 
-# application/commands/track_commands.py
 @dataclass(frozen=True)
 class UploadTrackCommand:
     file_bytes: bytes
@@ -9,13 +8,12 @@ class UploadTrackCommand:
     mime_type: str
     ip: str
     user_agent: str
-    title: str = None        # optional — falls back to file tags
-    artist: str = None    # optional — falls back to file tags
-    album: str = None    # optional — falls back to file tags
-    duration: int = 0        # optional — read from file
-    size: int = 0            # optional — computed from bytes
+    title: str = None
+    artist: str = None
+    album: str = None
+    duration: int = 0
+    size: int = 0
     fingerprint: str = ""
-
 
 
 @dataclass(frozen=True)

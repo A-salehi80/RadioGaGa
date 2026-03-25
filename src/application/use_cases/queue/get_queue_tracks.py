@@ -37,7 +37,6 @@ class GetQueueUseCase:
             for i, (track, vote_count) in enumerate(queue)
         ]
 
-        # split into now playing and up next
         now_playing = None
         up_next = entries
 

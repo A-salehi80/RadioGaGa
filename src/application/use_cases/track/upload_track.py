@@ -10,7 +10,6 @@ from domain.exceptions.common_exceptions import InvalidMimeTypeException
 ALLOWED_MIME_TYPES = {"audio/mpeg", "audio/flac", "audio/wav", "audio/ogg"}
 
 
-# application/use_cases/track/upload_track.py
 from infrastructure.tools.audio.metadata_extractor import AudioMetadataExtractor
 
 
@@ -25,11 +24,9 @@ class UploadTrackUseCase:
         if cmd.mime_type not in ALLOWED_MIME_TYPES:
             raise InvalidMimeTypeException(cmd.mime_type)
 
-        # extract metadata from file
         metadata = self.extractor.extract(cmd.file_bytes, cmd.filename)
         print(f"DEBUG use case: cmd.title={cmd.title!r} metadata.title={metadata.title!r}")
 
-        # user input takes priority — fall back to file tags
         title = cmd.title or metadata.title or cmd.filename
         artist = cmd.artist or metadata.artist or "Unknown"
         album = cmd.album or metadata.album or "Unknown"
@@ -40,14 +37,12 @@ class UploadTrackUseCase:
             cmd.ip, cmd.user_agent, cmd.fingerprint
         )
 
-        # upload audio file
         file_url = await self.storage.upload(
             data=cmd.file_bytes,
             filename=cmd.filename,
             mime_type=cmd.mime_type,
         )
 
-        # upload cover image if exists in tags
         cover_url = None
         if metadata.cover_image:
             ext = "jpg" if metadata.cover_mime == "image/jpeg" else "png"
