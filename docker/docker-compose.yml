@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  icecast:
+    build:
+      context: ./
+      dockerfile: Dockerfile.icecast
+    ports:
+      - "8080:8000"
+    environment:
+      ICECAST_SOURCE_PASSWORD: radiogaga_source
+      ICECAST_RELAY_PASSWORD: radiogaga_relay
+      ICECAST_ADMIN_PASSWORD: radiogaga_admin
+      ICECAST_PASSWORD: radiogaga_source
+      ICECAST_HOSTNAME: localhost
+
+volumes:
+  minio_data:

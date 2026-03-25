@@ -1,0 +1,13 @@
+FROM moul/icecast
+
+COPY icecast.xml /tmp/icecast-custom.xml
+
+RUN cp /tmp/icecast-custom.xml /etc/icecast2/icecast.xml && \
+    chown -R 101:102 /etc/icecast2/ && \
+    chown -R 101:102 /var/log/icecast2/ && \
+    mkdir -p /var/run/icecast2 && \
+    chown -R 101:102 /var/run/icecast2/
+
+USER 101
+
+CMD ["icecast2", "-n", "-c", "/etc/icecast2/icecast.xml"]
