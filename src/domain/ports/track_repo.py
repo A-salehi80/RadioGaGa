@@ -23,3 +23,8 @@ class TrackRepository(ABC):
     @abstractmethod
     async def get_vote_counts(self) -> dict[str, int]:
         pass
+
+    @abstractmethod
+    async def get_queue(self) -> list[tuple[Track, int]]:
+        pass
+
